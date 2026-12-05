@@ -1,36 +1,31 @@
-# Shiv Restaurant's Cafe — starter app
+# Shiv Restaurant's Cafe — Android APK build project
 
-This is a cross-platform Expo / React Native starter for Android and iPhone.
+This is an Expo / React Native project prepared for an Android APK build.
 
-## Included in this first prototype
-- Simple restaurant home screen
-- Menu categories and sample food items
-- Add-to-cart quantity controls
-- Delivery / Dine-in selection
-- Cart total and demo checkout
-- Restaurant contact number: 7302569581
+## Build an installable APK
+A real APK has not been compiled in this workspace. To build it, you need an Expo account and EAS Build (cloud build service).
 
-## Important
-This is a UI prototype. Checkout currently shows a demo confirmation only. It does **not** yet send orders to the restaurant, process payments, calculate delivery, or publish an app to Google Play / Apple App Store.
-
-The sample menu and prices are placeholders. Replace them with the restaurant's real menu and prices before launch.
-
-## Run the app
 1. Install Node.js on a computer.
-2. Install Expo Go on your Android phone, or use the iPhone simulator / Expo Go where available.
-3. In this folder, run:
+2. Unzip this project and open a terminal in its folder.
+3. Run:
    ```bash
    npm install
-   npx expo start
+   npm install -g eas-cli
+   eas login
+   eas build:configure
+   eas build --platform android --profile preview
    ```
-4. Scan the QR code with Expo Go to preview.
+4. When the cloud build finishes, EAS provides an APK download link. Download it and install it on your Android phone.
 
-## Next details needed to make it live
-- Full restaurant address and map location
-- Final food menu, prices, and item photos
-- Opening hours
-- Delivery areas and delivery charges
-- Whether customers pay online, cash, or both
-- Where new orders should appear (WhatsApp, admin dashboard, or both)
+## Project details
+- App name: Shiv Restaurant's Cafe
+- Android package: com.shivrestaurant.cafe
+- Restaurant WhatsApp order number: 8445209805
+- Menu: starter menu transcribed from the menu photos supplied in the conversation
 
-For a production release, connect a backend/database, order notifications, payment provider (if needed), privacy policy, and store publishing accounts.
+## Important launch checks
+- Verify every menu item and price against the original printed menu. Some unclear prices are set to Price on request.
+- Confirm restaurant address, opening hours, delivery radius and charges.
+- Test WhatsApp ordering on the restaurant phone.
+- This starter does not include online payment processing, live order database, push notifications, or a restaurant admin login.
+- Before public release, add a privacy policy and complete Google Play developer account and app listing requirements.
